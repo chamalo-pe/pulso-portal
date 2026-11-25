@@ -1,0 +1,61 @@
+:root {
+  --primary-color: #031719;
+  --primary-light-color: #313333;
+  --secondary-color: #F74449;
+  --secondary-light-color: #f68185;
+  --tertiary-color: #16835D;
+  --tertiary-light-color: #4eac8b;
+  --neutral-color: #101D1F;
+  --neutral-light-color: #444747;
+  --gray-color: #64758B;
+  --white-color: #ffffff;
+
+  --background-color: #F8F8F6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  height: 100dvh;
+  background-color: var(--background-color);
+  font-size: 14px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+h2 {
+  font-size: 28px;
+}
+
+h3 {
+  font-size: 24px;
+}
+
+h4 {
+  font-size: 20px;
+}
+
+a {
+  text-decoration: none;
+}
+
+li {
+  list-style: none;
+}
+

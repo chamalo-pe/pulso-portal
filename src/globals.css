@@ -1,0 +1,111 @@
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group-checkbox {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.form-group label {
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+.form-group label,
+.form-group-checkbox label {
+    color: var(--gray-color);
+}
+
+.form-control {
+    padding: 10px 15px;
+    border: 1px solid var(--gray-color);
+    width: 100%;
+    font-size: 14px;
+}
+
+.form-control:focus-visible {
+    outline: 2px solid var(--neutral-light-color);
+    outline-offset: 0px;
+    border: 1px solid transparent;
+}
+
+.form-control:disabled {
+    cursor: not-allowed;
+}
+
+.form-control-container-icon{
+    position: relative;
+}
+
+.form-control-container-icon .form-control{
+    padding-left: 40px;
+}
+
+.form-control-icon{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.form-control-icon_start{
+    left: 15px;
+}
+
+.form-control-icon_end{
+    right: 15px;
+}
+
+/* BOTONES */
+
+.btn {
+    padding: 12px 15px;
+    border: 1px solid var(--gray-color);
+    border-radius: 7px;
+    text-transform: uppercase;
+    transition: all .3s ease;
+}
+
+.btn:hover {
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light-color);
+    border-color: var(--primary-light-color);
+}
+
+.btn-primary:disabled {
+    cursor: not-allowed;
+    background-color: var(--primary-light-color);
+    border-color: var(--primary-light-color);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-light-color);
+    border-color: var(--secondary-light-color);
+}
+
+.btn-icon-none{
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    padding-top: 3px;
+    margin: 0;
+    cursor: pointer;
+}

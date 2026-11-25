@@ -1,0 +1,43 @@
+.loginPage {
+    display: flex;
+    flex-direction: row;
+    min-height: 100dvh;
+}
+
+.loginPageSide {
+    flex: 1;
+}
+
+.loginPageSide.left {
+    background-color: var(--primary-color);
+}
+
+.loginPageSide.right {
+    padding: 20px;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+}
+
+@media (max-width:790px) {
+    .loginPageSide.left {
+        display: none;
+    }
+
+    .loginPageSide.right {
+        padding: 20px 40px;
+    }
+}
+
+.loginCard {
+    max-width: 400px;
+}
+
+.loginCard header {
+    margin-bottom: 40px;
+}
+
+.loginCard header .subtitle {
+    color: var(--gray-color);
+    margin-top: 5px;
+}
