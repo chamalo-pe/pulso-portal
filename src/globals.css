@@ -33,7 +33,8 @@
     border: 1px solid transparent;
 }
 
-.form-control:disabled {
+.form-control:disabled,
+.form-control-into:disabled {
     cursor: not-allowed;
 }
 
@@ -41,7 +42,8 @@
     position: relative;
 }
 
-.form-control-container-icon .form-control{
+.form-control-container-icon .form-control,
+.form-control-container-icon .form-control-into{
     padding-left: 40px;
 }
 
@@ -57,6 +59,20 @@
 
 .form-control-icon_end{
     right: 15px;
+}
+
+.form-control-into{
+    background-color: var(--form-control-into-bg-color);
+    padding: 10px 15px;
+    border: 1px solid var(--form-control-into-border-color);
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.form-control-into:focus-visible {
+    outline: 2px solid var(--neutral-color);
+    outline-offset: 0px;
+    border: 1px solid transparent;
 }
 
 /* BOTONES */

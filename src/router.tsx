@@ -8,9 +8,15 @@ const LoginPage = lazy(() =>
     }))
 );
 
-const IndexPage = lazy(() =>
-    import('./views/IndexPage').then(module => ({
-        default: module.IndexPage,
+const DashboardPage = lazy(() =>
+    import('./views/Dashboard/DashboardPage').then(module => ({
+        default: module.DashboardPage,
+    }))
+);
+
+const MembersPage = lazy(() =>
+    import('./views/Members/MembersPage').then(module => ({
+        default: module.MembersPage,
     }))
 );
 
@@ -31,17 +37,23 @@ export const AppRouter = () => {
                 } />
 
                 <Route element={<Layout />}>
-                    <Route path="/index" element={
+                    <Route path="/dashboard" element={
                         <Suspense fallback="Cargando...">
-                            <IndexPage />
+                            <DashboardPage />
                         </Suspense>
                     } />
-                    <Route path="*" element={
+                    <Route path="/socios" element={
                         <Suspense fallback="Cargando...">
-                            <NotFoundPage />
+                            <MembersPage />
                         </Suspense>
                     } />
                 </Route>
+
+                <Route path="*" element={
+                    <Suspense fallback="Cargando...">
+                        <NotFoundPage />
+                    </Suspense>
+                } />
             </Routes>
         </BrowserRouter>
     )

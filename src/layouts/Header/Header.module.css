@@ -1,0 +1,120 @@
+.btnBurguer {
+    border: none;
+    font-size: 30px;
+    color: var(--neutral-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    transition: all .3s ease;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+}
+
+.btnBurguer:hover {
+    color: var(--neutral-light-color);
+    cursor: pointer;
+}
+
+.search {
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+}
+
+.inputSearchMember {
+    width: 100%;
+    min-width: 0;
+}
+
+.inputSearchMemberIcon {
+    color: var(--form-control-into-text-color);
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    justify-self: end;
+    min-width: 0;
+}
+
+.notificationContainer .icon {
+    color: var(--neutral-color);
+    font-size: 25px;
+    transition: all .3s ease;
+}
+
+.notificationContainer .icon:hover {
+    cursor: pointer;
+    color: var(--neutral-light-color);
+}
+
+.account .separator {
+    height: 30px;
+    border-radius: 1px;
+    border: .5px solid var(--header-border-color);
+}
+
+.personalInformation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.personalInformation .user {
+    min-width: 0;
+}
+
+.personalInformation .user .username {
+    color: var(--primary-color);
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.personalInformation .user .role {
+    color: var(--gray-color);
+    font-size: 12px;
+}
+
+.personalInformation .profilePicture {
+    width: 40px;
+    height: 40px;
+    background-color: var(--neutral-color);
+    border-radius: 5px;
+}
+
+.btnBurguer,
+.profilePicture,
+.notificationContainer {
+    flex-shrink: 0;
+}
+
+@media (max-width: 1023px) {
+    .personalInformation .user {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .btnBurguer {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .account {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        max-width: none;
+    }
+}

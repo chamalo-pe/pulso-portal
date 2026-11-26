@@ -9,7 +9,26 @@
 }
 
 .loginPageSide.left {
-    background-color: var(--primary-color);
+    padding: 20px;
+    /* background-color: var(--primary-color); */
+    background-color: #031719;
+
+    background-image:
+        radial-gradient(circle,
+            rgba(255, 255, 255, 0.035) 1px,
+            transparent 1px),
+        radial-gradient(ellipse at 100% 0%,
+            rgba(80, 51, 43, 0.28) 0%,
+            transparent 55%),
+        linear-gradient(160deg,
+            #031719 0%,
+            #021416 60%,
+            #011214 100%);
+
+    background-size:
+        32px 32px,
+        100% 100%,
+        100% 100%;
 }
 
 .loginPageSide.right {
@@ -19,6 +38,97 @@
     justify-items: center;
 }
 
+.loginPanel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+}
+
+.loginPanel .header {
+    padding: 15px 0;
+}
+
+.loginPanel .header .logo {
+    color: var(--white-color);
+}
+
+.loginPanel .header .sublogo {
+    color: var(--secondary-color);
+}
+
+.loginPanel .main {
+    flex: 1;
+    display: grid;
+    align-items: center;
+    justify-content: start;
+}
+
+.loginPanel .main .phrases {
+    margin-bottom: 20px;
+}
+
+.loginPanel .main .phrases .phrase {
+    font-size: 60px;
+    font-weight: bold;
+    line-height: 1;
+    color: var(--white-color);
+}
+
+.loginPanel .main .phrases .phrase.phrase3 {
+    color: var(--secondary-color);
+}
+
+.separator {
+    height: 4px;
+    border: 3px solid var(--secondary-color);
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.loginPanel .main .separator {
+    width: 30%;
+}
+
+.loginPanel .main .slogan {
+    color: var(--gray-color);
+    font-size: 18px;
+}
+
+.loginPanel .footer {
+    height: 50px;
+    border-top: 1px solid var(--separator-bg-primary-color);
+}
+
+.loginPanel .footer .copyright {
+    color: var(--gray-color);
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.loginPageSide.right .loginPanel {
+    padding: 0;
+}
+
+.loginPageSide.right .loginPanel .header {
+    display: none;
+}
+
+.loginPageSide.right .loginPanel .logo {
+    color: var(--primary-color);
+}
+
+.loginPageSide.right .loginPanel .separator {
+    border-width: 2px;
+    width: 40px;
+}
+
+.loginPageSide.right .main {
+    justify-content: center;
+}
+
+
 @media (max-width:790px) {
     .loginPageSide.left {
         display: none;
@@ -26,6 +136,15 @@
 
     .loginPageSide.right {
         padding: 20px 40px;
+    }
+
+    .loginPageSide.right .loginPanel .header {
+        display: block;
+    }
+
+    .loginPageSide.right .loginPanel .main .loginCard .title,
+    .loginPageSide.right .loginPanel .main .loginCard .subtitle {
+        text-align: center;
     }
 }
 

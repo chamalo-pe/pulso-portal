@@ -1,0 +1,122 @@
+.header {
+    padding: 20px;
+    border-bottom: 1px solid var(--separator-bg-primary-color);
+    margin-bottom: 20px;
+}
+
+.header .title {
+    color: var(--white-color);
+}
+
+.header .title span {
+    color: var(--secondary-color);
+}
+
+.navigation {
+    padding: 20px;
+}
+
+.navigation .navigationSection {
+    margin-top: 10px;
+}
+
+.navigation .navigationSection .title {
+    text-transform: uppercase;
+    color: var(--sidebar-title-section-color);
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.navigation .navigationSection .menuList {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.navigation .navigationSection .menuList .link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--sidebar-menu-color);
+    padding: 10px 10px;
+    border-radius: 5px;
+    transition: all .3s ease;
+}
+
+.navigation .navigationSection .menuList .link:hover,
+.navigation .navigationSection .menuList .link.active {
+    background-color: var(--sidebar-menu-selected-bg-color);
+    color: var(--white-color);
+}
+
+.navigation .navigationSection .menuList .link.active .icon {
+    color: var(--secondary-color);
+}
+
+.navigation .navigationSection .menuList .link.groupButton {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.chevron {
+    margin-left: auto;
+    transition: all .2s ease;
+}
+
+.chevron.chevronOpen {
+    transform: rotate(90deg);
+}
+
+.submenuAccordion {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+
+    transition:
+        grid-template-rows 250ms ease,
+        opacity 250ms ease;
+}
+
+.submenuOpen {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.submenuClip {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.navigation .navigationSection .menuList .submenu {
+    margin: 4px 0 12px 20px;
+    padding-left: 20px;
+    border-left: 1px solid var(--separator-bg-primary-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .submenuAccordion {
+        transition: none;
+    }
+}
+
+.navigation .navigationSection .menuList .subLink {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    color: var(--sidebar-menu-color);
+}
+
+.navigation .navigationSection .menuList .subLink:hover {
+    color: var(--white-color);
+}
+
+.navigation .navigationSection .menuList .subActive {
+    background-color: var(--sidebar-submenu-selected-bg-color);
+    color: var(--white-color);
+}

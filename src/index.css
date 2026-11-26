@@ -6,11 +6,25 @@
   --tertiary-color: #16835D;
   --tertiary-light-color: #4eac8b;
   --neutral-color: #101D1F;
-  --neutral-light-color: #444747;
+  --neutral-light-color: #444444;
   --gray-color: #64758B;
   --white-color: #ffffff;
 
   --background-color: #F8F8F6;
+
+  --separator-bg-primary-color: #162B2C;
+
+  --form-control-into-bg-color: #F2F7F9;
+  --form-control-into-border-color: #E4EBED;
+  --form-control-into-text-color: #949FA1;
+
+  --sidebar-bg-color: #092021;
+  --sidebar-title-section-color: #546264;
+  --sidebar-menu-color: #848E8F;
+  --sidebar-menu-selected-bg-color: #182D2E;
+  --sidebar-submenu-selected-bg-color: #2C2426;
+
+  --header-border-color: #E9EEEF
 }
 
 * {
@@ -33,6 +47,7 @@ h3,
 h4 {
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 600;
+  color: var(--primary-color);
 }
 
 h1 {

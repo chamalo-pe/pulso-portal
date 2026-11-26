@@ -27,11 +27,11 @@ export const saveSession = (nextSession: LoginResponse) => {
     updateSession(nextSession)
 }
 
-export const readSession = () => {
+export const readSession = (): LoginResponse | undefined => {
     return session
 }
 
-export const getSessionGeneration = () => {
+export const getSessionGeneration = (): Number => {
     return sessionGeneration
 }
 
@@ -41,7 +41,7 @@ export const clearSession = (): void => {
     session = undefined;
 }
 
-export const getRememberedCredentials = () => {
+export const getRememberedCredentials = (): LoginForm => {
     let credentials: LoginForm = {
         email: "",
         password: "",
