@@ -1,15 +1,28 @@
-import { LoginFormSchema, LoginResponseSchema } from "../schemas/auth-schema";
-import type { LoginForm, LoginResponse } from "../types";
+import { LoginFormSchema, SessionSchema } from "../schemas/auth-schema";
+import type { LoginForm, Session } from "../types";
 
 const sessionKey = "pulso.session"
 const credentialsKey = "pulso.credentials"
+const listeners = new Set<() => void>();
+
+export const subscribeSession = (listener: () => void) => {
+    listeners.add(listener);
+
+    return () => {
+        listeners.delete(listener);
+    };
+};
+
+const notifySession = () => {
+    listeners.forEach(listener => listener());
+};
 
 const loadSession = () => {
     const storedSession = sessionStorage.getItem(sessionKey);
     if (!storedSession) return;
 
     try {
-        return LoginResponseSchema.safeParse(JSON.parse(storedSession)).data;
+        return SessionSchema.safeParse(JSON.parse(storedSession)).data;
     } catch {
         sessionStorage.removeItem(sessionKey);
     }
@@ -18,20 +31,22 @@ const loadSession = () => {
 let session = loadSession()
 let sessionGeneration = 0
 
-export const updateSession = (nextSession: LoginResponse) => {
+export const updateSession = (nextSession: Session) => {
     sessionStorage.setItem(sessionKey, JSON.stringify(nextSession))
+    session = nextSession
+    notifySession()
 }
 
-export const saveSession = (nextSession: LoginResponse) => {
+export const saveSession = (nextSession: Session) => {
     sessionGeneration++
     updateSession(nextSession)
 }
 
-export const readSession = (): LoginResponse | undefined => {
+export const readSession = (): Session | undefined => {
     return session
 }
 
-export const getSessionGeneration = (): Number => {
+export const getSessionGeneration = (): number => {
     return sessionGeneration
 }
 
@@ -39,6 +54,7 @@ export const clearSession = (): void => {
     sessionStorage.removeItem(sessionKey);
     sessionGeneration++;
     session = undefined;
+    notifySession()
 }
 
 export const getRememberedCredentials = (): LoginForm => {

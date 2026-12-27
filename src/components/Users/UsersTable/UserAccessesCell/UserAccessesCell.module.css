@@ -1,0 +1,66 @@
+.branchCell {
+    width: 220px;
+}
+
+.branchSummary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.branchName {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.moreBranches {
+    flex-shrink: 0;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 4px 7px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--form-control-into-bg-color);
+    color: var(--primary-color);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.moreBranches:focus-visible {
+    outline: 2px solid var(--tertiary-color);
+    outline-offset: 2px;
+}
+
+.branchesPopover {
+    width: min(340px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 20px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--white-color);
+    color: var(--primary-color);
+    box-shadow: 0 12px 40px rgb(3 23 25 / 18%);
+}
+
+.branchDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.branchDetails li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-wrap: anywhere;
+}

@@ -1,0 +1,14 @@
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.errorMessage {
+  text-align: center;
+  color: var(--red-primary-color);
+}
+
+.labelCheckbox {
+  font-size: 12px;
+}

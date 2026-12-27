@@ -1,0 +1,167 @@
+.identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 260px;
+}
+
+.avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--avatar-bg-secondary);
+    color: var(--avatar-text-secondary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Filas 1, 4, 7... */
+tr:nth-child(2n + 1) .avatar {
+    background: var(--avatar-bg-primary);
+    color: var(--avatar-text-primary);
+}
+
+/* tr:nth-child(3n + 2) .avatar {
+    background: #d7e6e8;
+    color: #13282a;
+}
+
+tr:nth-child(3n) .avatar {
+    background: #000000;
+    color: #ffffff;
+}  */
+
+.avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.identityText {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.identityText strong,
+.accessHeading strong {
+    font-weight: 600;
+}
+
+.identityText a,
+.muted {
+    color: var(--gray-color);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.identityText a:hover,
+.phone:hover {
+    text-decoration: underline;
+}
+
+.document {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.documentType {
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: var(--form-control-into-bg-color);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.phone {
+    color: var(--primary-color);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.accesses {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 220px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.access {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.accessHeading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.success {
+    background: #e4f5ed;
+    color: #116443;
+}
+
+.neutral {
+    background: #edf0f2;
+    color: #52616b;
+}
+
+.warning {
+    background: #fff4d8;
+    color: #80570b;
+}
+
+.danger {
+    background: #ffe7e9;
+    color: #a5202c;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.identityText a:focus-visible,
+.phone:focus-visible {
+    outline: 2px solid var(--tertiary-color);
+    outline-offset: 3px;
+}
