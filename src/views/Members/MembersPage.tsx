@@ -1,6 +1,6 @@
 
 export const MembersPage = () => {
   return (
-    <h1>MembersPage</h1>
+    <h1>Socios</h1>
   )
 }

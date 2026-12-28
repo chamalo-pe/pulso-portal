@@ -3,15 +3,16 @@ import { z } from 'zod';
 export const ApiResponseSchema = z.object({
     success: z.boolean(),
     message: z.string(),
+    code: z.string().nullable(),
 })
 
 export const PaginationSchema = z.object({
-    current_page: z.number().int(),
-    per_page: z.number().int(),
+    currentPage: z.number().int(),
+    perPage: z.number().int(),
     total: z.number().int(),
-    last_page: z.number().int(),
-    next_page_url: z.string().nullable(),
-    prev_page_url: z.string().nullable(),
+    lastPage: z.number().int(),
+    nextPageUrl: z.string().nullable(),
+    prevPageUrl: z.string().nullable(),
 });
 
 export const PagedApiResponseSchema = ApiResponseSchema.extend({

@@ -1,10 +1,12 @@
 import { NavLink, useLocation } from 'react-router-dom'
 import styles from './Sidebar.module.css'
 import { useState } from 'react'
-import { sections } from './sidebarItems'
-import { GoChevronDown, GoChevronRight } from 'react-icons/go'
+import { useSession } from "../../hooks/useSession";
+import { GoChevronRight } from 'react-icons/go'
 import { isMobile } from '../../services/LayoutService'
 import { useAppStore } from '../../stores/useAppStore'
+import { CgGym } from 'react-icons/cg'
+import { getSidebarSections, type MenuSection } from '../../config/appRoute';
 
 export const Sidebar = () => {
   const { pathname } = useLocation()
@@ -19,11 +21,25 @@ export const Sidebar = () => {
       closeSidebar();
     }
   };
+  const session = useSession();
+  const user = session?.user;
+
+  const sections : MenuSection[] = getSidebarSections(user?.role);
+
   return (
     <>
       <header className={styles.header}>
         <h1 className={styles.title}>PUL<span>SO •</span></h1>
       </header>
+      <div className={styles.gymInfo}>
+        <div className={styles.gymIconContainer}>
+          <CgGym className={styles.icon} />
+        </div>
+        <div className={styles.gymDetails}>
+          <p className={styles.gymName}>{user?.gymName}</p>
+          <p className={styles.gymBranch}>{user?.branchName}</p>
+        </div>
+      </div>
       <nav className={styles.navigation}>
         {sections.map((section) => (
           <div

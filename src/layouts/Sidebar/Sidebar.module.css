@@ -9,7 +9,49 @@
 }
 
 .header .title span {
-    color: var(--secondary-color);
+    color: var(--red-primary-color);
+}
+
+.gymInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px;
+    margin-bottom: 20px;
+    background-color: var(--sidebar-menu-selected-bg-color);
+    margin: 0 20px;
+    border-radius: 5px;
+}
+
+.gymInfo .gymIconContainer {
+    width: 40px;
+    height: 40px;
+    background-color: var(--neutral-color);
+    border-radius: 5px;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+}
+
+.gymInfo .gymIconContainer .icon {
+    color: var(--red-primary-color);
+    font-size: 20px;
+}
+
+.gymDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.gymDetails .gymName {
+    color: var(--white-color);
+    font-weight: bold;
+}
+
+.gymDetails .gymBranch {
+    color: var(--gray-color);
+    font-size: 12px;
 }
 
 .navigation {
@@ -40,7 +82,7 @@
     align-items: center;
     gap: 7px;
     color: var(--sidebar-menu-color);
-    padding: 10px 10px;
+    padding: 10px;
     border-radius: 5px;
     transition: all .3s ease;
 }
@@ -52,7 +94,7 @@
 }
 
 .navigation .navigationSection .menuList .link.active .icon {
-    color: var(--secondary-color);
+    color: var(--red-primary-color);
 }
 
 .navigation .navigationSection .menuList .link.groupButton {

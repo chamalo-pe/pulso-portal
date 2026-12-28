@@ -1,0 +1,137 @@
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    padding: 18px 20px;
+    background: var(--white-color);
+    border-top: 1px solid var(--border-color);
+}
+
+.summary {
+    margin: 0;
+    color: var(--gray-color);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.summary strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.controls,
+.pages {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px 12px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--form-control-into-bg-color);
+    color: var(--primary-color);
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.button:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--border-color);
+}
+
+.button.active {
+    background: var(--primary-color);
+    color: var(--white-color);
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--tertiary-color);
+    outline-offset: 2px;
+}
+
+.button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.button[aria-disabled="true"] {
+    cursor: default;
+}
+
+.controls[aria-busy="true"] .pages {
+    opacity: 0.6;
+}
+
+.direction>span[aria-hidden="true"] {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.ellipsis {
+    padding: 0 4px;
+    color: var(--gray-color);
+}
+
+.mobilePage {
+    display: none;
+    min-width: 60px;
+    color: var(--primary-color);
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .pagination {
+        padding: 16px;
+    }
+
+    .controls {
+        justify-content: flex-end;
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagination {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controls {
+        justify-content: space-between;
+    }
+
+    .pages,
+    .directionText {
+        display: none;
+    }
+
+    .mobilePage {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        transition: none;
+    }
+}

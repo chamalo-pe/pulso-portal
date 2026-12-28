@@ -55,7 +55,7 @@
 }
 
 .loginPanel .header .sublogo {
-    color: var(--secondary-color);
+    color: var(--red-primary-color);
 }
 
 .loginPanel .main {
@@ -77,12 +77,12 @@
 }
 
 .loginPanel .main .phrases .phrase.phrase3 {
-    color: var(--secondary-color);
+    color: var(--red-primary-color);
 }
 
 .separator {
     height: 4px;
-    border: 3px solid var(--secondary-color);
+    border: 3px solid var(--red-primary-color);
     margin-bottom: 20px;
     border-radius: 10px;
 }
@@ -128,6 +128,51 @@
     justify-content: center;
 }
 
+.loginCard {
+    width: 350px;
+}
+
+.loginCard header {
+    margin-bottom: 40px;
+}
+
+.loginCard .btnBack {
+    margin-bottom: 30px;
+    border: none;
+    background-color: transparent;
+    width: 40px;
+    height: 40px;
+    font-size: 30px;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.loginCard header .subtitle {
+    color: var(--gray-color);
+    margin-top: 5px;
+}
+
+.show {
+    animation: fadeIn 0.25s ease;
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 
 @media (max-width:790px) {
     .loginPageSide.left {
@@ -146,17 +191,8 @@
     .loginPageSide.right .loginPanel .main .loginCard .subtitle {
         text-align: center;
     }
-}
 
-.loginCard {
-    max-width: 400px;
-}
-
-.loginCard header {
-    margin-bottom: 40px;
-}
-
-.loginCard header .subtitle {
-    color: var(--gray-color);
-    margin-top: 5px;
+    .loginCard {
+        width: 300px;
+    }
 }

@@ -34,7 +34,10 @@ export const LoginForm = () => {
         }
         try {
             const res = await sendCredentials({ email, password, remember })
-            console.log(res)
+            if (!res.success) toast.error(res.message)
+            return
+
+            
         } catch (error: unknown) {
             setError(getErrorMessage(error))
         }
@@ -87,7 +90,7 @@ export const LoginForm = () => {
             </div>
             <div className="form-group-checkbox">
                 <input defaultChecked={request.remember} id="remember" type="checkbox" name='remember' />
-                <label htmlFor="remember">Recordarme</label>
+                <label className={styles.labelCheckbox} htmlFor="remember">Recordarme</label>
             </div>
             <input disabled={isLoging} className='btn btn-primary' type="submit" value={isLoging ? "Cargando..." : "Iniciar Sesión"} />
             {error && <p className={styles.errorMessage}>{error}</p>}

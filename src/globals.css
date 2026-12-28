@@ -27,7 +27,8 @@
     font-size: 14px;
 }
 
-.form-control:focus-visible {
+.form-control:focus-visible,
+select:focus-visible {
     outline: 2px solid var(--neutral-light-color);
     outline-offset: 0px;
     border: 1px solid transparent;
@@ -38,30 +39,30 @@
     cursor: not-allowed;
 }
 
-.form-control-container-icon{
+.form-control-container-icon {
     position: relative;
 }
 
 .form-control-container-icon .form-control,
-.form-control-container-icon .form-control-into{
+.form-control-container-icon .form-control-into {
     padding-left: 40px;
 }
 
-.form-control-icon{
+.form-control-icon {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
 }
 
-.form-control-icon_start{
+.form-control-icon_start {
     left: 15px;
 }
 
-.form-control-icon_end{
+.form-control-icon_end {
     right: 15px;
 }
 
-.form-control-into{
+.form-control-into {
     background-color: var(--form-control-into-bg-color);
     padding: 10px 15px;
     border: 1px solid var(--form-control-into-border-color);
@@ -79,10 +80,14 @@
 
 .btn {
     padding: 12px 15px;
-    border: 1px solid var(--gray-color);
+    border: 1px solid transparent;
     border-radius: 7px;
-    text-transform: uppercase;
     transition: all .3s ease;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    background-color: transparent;
+    color: #424848;
 }
 
 .btn:hover {
@@ -108,7 +113,7 @@
 
 .btn-secondary {
     background-color: var(--secondary-color);
-    color: var(--white-color);
+    color: #424848;
     border-color: var(--secondary-color);
 }
 
@@ -117,11 +122,61 @@
     border-color: var(--secondary-light-color);
 }
 
-.btn-icon-none{
+.btn-secondary:disabled {
+    cursor: not-allowed;
+    background-color: var(--secondary-light-color);
+    border-color: var(--secondary-light-color);
+}
+
+.btn-red-primary {
+    background-color: var(--red-primary-color);
+    color: var(--white-color);
+    border-color: var(--red-primary-color);
+}
+
+.btn-red-primary:hover {
+    background-color: var(--red-primary-light-color);
+    border-color: var(--red-primary-light-color);
+}
+
+.btn-neutral {
+    background-color: var(--neutral-color);
+    color: var(--white-color);
+    border-color: var(--neutral-color);
+}
+
+.btn-neutral:hover {
+    background-color: var(--neutral-light-color);
+    border-color: var(--neutral-light-color);
+}
+
+.btn-icon-none {
     background-color: transparent;
     border: none;
     padding: 0;
     padding-top: 3px;
     margin: 0;
     cursor: pointer;
+}
+
+.btn-clear-filters {
+    padding: 8px 10px;
+    height: 37.5px;
+    width: 130px;
+    justify-content: center;
+}
+
+/* CARDS */
+
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--white-color);
+    padding: 15px 20px;
+    transition: all .3s ease;
+}
+
+.card:hover {
+    cursor: pointer;
+    background-color: var(--border-color);
 }

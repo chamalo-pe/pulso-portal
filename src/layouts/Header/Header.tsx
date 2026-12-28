@@ -3,6 +3,7 @@ import styles from './Header.module.css'
 import { useAppStore } from '../../stores/useAppStore'
 import { MdSearch } from 'react-icons/md';
 import { FaRegBell } from 'react-icons/fa';
+import { UserMenu } from './UserMenu/UserMenu';
 
 export const Header = () => {
 
@@ -50,15 +51,7 @@ export const Header = () => {
                     <FaRegBell className={styles.icon} />
                 </div>
                 <div className={styles.separator}></div>
-                <div className={styles.personalInformation}>
-                    <div className={styles.user}>
-                        <p className={styles.username}>Victor Timoteo</p>
-                        <span className={styles.role}>Administrador</span>
-                    </div>
-                    <div className={styles.profilePicture}>
-
-                    </div>
-                </div>
+                <UserMenu />
             </div>
         </>
     )

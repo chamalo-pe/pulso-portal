@@ -1,0 +1,269 @@
+.modal {
+    --modal-width: 560px;
+
+    width: min(var(--modal-width), calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    background: var(--white-color);
+    color: var(--primary-color);
+
+    box-shadow: 0 24px 80px rgb(3 23 25 / 24%);
+    overflow: visible;
+}
+
+/* Tamaños */
+
+.sm {
+    --modal-width: 400px;
+}
+
+.md {
+    --modal-width: 560px;
+}
+
+.lg {
+    --modal-width: 800px;
+}
+
+.xl {
+    --modal-width: 1100px;
+}
+
+/* Fondo */
+
+.modal::backdrop {
+    background: rgb(3 23 25 / 60%);
+    backdrop-filter: blur(3px);
+}
+
+/* Estructura */
+
+.surface {
+    border-radius: inherit;
+    background: inherit;
+}
+
+.structure {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: calc(100dvh - 34px);
+
+    border-radius: inherit;
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.heading {
+    min-width: 0;
+}
+
+.title {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 26px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.description {
+    margin: 8px 0 0;
+    color: var(--gray-color);
+    line-height: 1.5;
+}
+
+.closeButton {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--gray-color);
+
+    font: inherit;
+    font-size: 28px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.closeButton:hover:not(:disabled) {
+    background: var(--form-control-into-bg-color);
+    color: var(--primary-color);
+}
+
+.closeButton:focus-visible {
+    outline: 2px solid var(--tertiary-color);
+    outline-offset: 2px;
+}
+
+.closeButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.body {
+    min-width: 0;
+    min-height: 0;
+    padding: 24px;
+
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-color);
+
+    background: var(--background-color);
+}
+
+/* Entrada */
+
+.modal[data-state="open"] {
+    animation: modalEnter 200ms ease-out both;
+}
+
+.modal[data-state="open"]::backdrop {
+    animation: backdropEnter 200ms ease-out both;
+}
+
+/* Salida */
+
+.modal[data-state="closing"] {
+    pointer-events: none;
+    animation: modalExit 180ms ease-in both;
+}
+
+.modal[data-state="closing"]::backdrop {
+    animation: backdropExit 180ms ease-in both;
+}
+
+@keyframes modalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes modalExit {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+}
+
+@keyframes backdropEnter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes backdropExit {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* Móvil */
+
+@media (max-width: 480px) {
+
+    .header,
+    .body {
+        padding: 20px;
+    }
+
+    .footer {
+        padding: 16px 20px;
+    }
+
+    .footer>button {
+        flex: 1;
+    }
+}
+
+/* Accesibilidad: reduce movimiento y conserva animationend. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .modal[data-state="open"],
+    .modal[data-state="closing"] {
+        animation-name: reducedFade;
+        animation-duration: 1ms;
+    }
+
+    .modal[data-state]::backdrop {
+        animation-duration: 1ms;
+    }
+
+    .closeButton {
+        transition: none;
+    }
+}
+
+@keyframes reducedFade {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

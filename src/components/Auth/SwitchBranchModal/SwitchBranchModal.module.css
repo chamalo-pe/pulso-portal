@@ -1,0 +1,159 @@
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.branch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    background: var(--white-color);
+    cursor: pointer;
+
+    transition:
+        border-color 150ms ease,
+        background-color 150ms ease;
+}
+
+.branch:hover:not(.current) {
+    background: var(--form-control-into-bg-color);
+}
+
+.branch:has(input:checked) {
+    border-color: var(--tertiary-color);
+    background: #f0f8f4;
+}
+
+.branch:has(input:focus-visible) {
+    outline: 2px solid var(--tertiary-color);
+    outline-offset: 3px;
+}
+
+.branch input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--tertiary-color);
+}
+
+.icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+
+    background: var(--form-control-into-bg-color);
+    color: var(--primary-color);
+    font-size: 24px;
+}
+
+.details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.details strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.details > span,
+.details small {
+    color: var(--gray-color);
+    font-size: 12px;
+}
+
+.current {
+    background: var(--background-color);
+    cursor: default;
+}
+
+.badge {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    border-radius: 5px;
+
+    background: var(--primary-color);
+    color: var(--white-color);
+    font-size: 11px;
+}
+
+.list:disabled .branch {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.message {
+    padding: 20px 0;
+    color: var(--gray-color);
+    text-align: center;
+}
+
+.feedback {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.error {
+    padding: 12px;
+    border-radius: 7px;
+    background: var(--error-card-bg);
+    color: var(--error-card-description);
+    font-size: 13px;
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 480px) {
+    .branch {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .details {
+        flex-basis: 50%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .branch {
+        transition: none;
+    }
+}
